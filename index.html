@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleverChefing — Chytré plánování jídelníčku, špajz i recepty</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            creamDark: '#F1EAE0',
+            sage: '#4A6B5D',
+            sageDark: '#354E43',
+            sageLight: '#E5EFEA',
+            terracotta: '#C86D51',
+            terracottaDark: '#A8543A',
+            terracottaLight: '#FBECE7',
+            ink: '#232724',
+            muted: '#5D6660',
+            line: '#E3DBD0'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #232724;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracottaLight selection:text-terracottaDark">
+  <!-- Horní navigace a přepínač jazyka -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-sage text-cream flex items-center justify-center shadow-sm group-hover:bg-sageDark transition-colors shrink-0">
+          <!-- Ikona kuchařské čepice / pánve -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z" />
+            <line x1="6" y1="17" x2="18" y2="17" />
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-lg sm:text-xl tracking-tight text-ink truncate">
+          CleverChefing
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
+        <a href="#funkce" class="hover:text-ink transition-colors">Funkce</a>
+        <a href="#postupy" class="hover:text-ink transition-colors">Jak na to</a>
+        <a href="#napoveda" class="hover:text-ink transition-colors">Nápověda &amp; FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Přepínač jazyka (CS / EN / ES) -->
+        <div id="lang-switcher" class="inline-flex items-center rounded-xl bg-creamDark p-1 border border-line" role="group" aria-label="Přepínač jazyka">
+          <button type="button" data-lang="cs" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-sage text-cream shadow-xs">CS</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-muted hover:text-ink">EN</button>
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-muted hover:text-ink">ES</button>
+        </div>
+        <a href="#napoveda" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-cream text-sm font-medium transition-colors shadow-xs">
+          Nápověda
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero & Propagační sekce -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight text-sageDark text-xs sm:text-sm font-medium border border-sage/20">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span id="hero-badge">Android aplikace pro domácí vaření bez chaosu</span>
+            </div>
+
+            <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold leading-[1.12] tracking-tight text-ink">
+              Jídelníček, který se přizpůsobí každému dni — i samotné surovině.
+            </h1>
+
+            <p id="hero-subtitle" class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+              CleverChefing spojuje plánování celých receptů s přepočtem porcí, rychlé přidání samostatných surovin bez nutnosti tvořit recept, přehledný špajz s vyhledáváním, organizaci štítky i správu více týdnů dopředu.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#napoveda" id="hero-cta-primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-cream font-medium text-sm sm:text-base transition-colors shadow-sm">
+                <span>Prozkoumat nápovědu</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#postupy" id="hero-cta-secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-creamDark hover:bg-line/70 text-ink font-medium text-sm sm:text-base border border-line transition-colors">
+                Rychlé postupy
+              </a>
+            </div>
+
+            <!-- Klíčové přínosy v kostce -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+              <div class="rounded-2xl bg-white/80 border border-line p-3.5">
+                <div class="text-xs font-medium text-terracottaDark">Plánování</div>
+                <div class="font-display font-semibold text-sm sm:text-base text-ink mt-0.5">Recepty i suroviny</div>
+              </div>
+              <div class="rounded-2xl bg-white/80 border border-line p-3.5">
+                <div class="text-xs font-medium text-sageDark">Zásoby</div>
+                <div class="font-display font-semibold text-sm sm:text-base text-ink mt-0.5">Špajz s filtrem</div>
+              </div>
+              <div class="rounded-2xl bg-white/80 border border-line p-3.5">
+                <div class="text-xs font-medium text-terracottaDark">Organizace</div>
+                <div class="font-display font-semibold text-sm sm:text-base text-ink mt-0.5">Štítky &amp; čipy</div>
+              </div>
+              <div class="rounded-2xl bg-white/80 border border-line p-3.5">
+                <div class="text-xs font-medium text-sageDark">Kalendář</div>
+                <div class="font-display font-semibold text-sm sm:text-base text-ink mt-0.5">Více týdnů</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ukázkový náhled jídelníčku (interaktivní přepínání dnů) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white border border-line shadow-sm p-5 sm:p-6 space-y-5">
+              <div class="flex items-center justify-between gap-2 border-b border-line pb-4">
+                <div>
+                  <span class="text-xs uppercase tracking-wider font-semibold text-sageDark">Náhled obrazovky</span>
+                  <h2 class="font-display text-xl font-semibold text-ink">Týdenní jídelníček</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-terracottaLight text-terracottaDark text-xs font-semibold">
+                  Týden 14
+                </span>
+              </div>
+
+              <!-- Přepínač dnů v náhledu -->
+              <div id="preview-days" class="grid grid-cols-5 gap-1.5 bg-cream p-1.5 rounded-2xl border border-line" role="tablist" aria-label="Dny v náhledu jídelníčku">
+                <button type="button" data-day="po" class="preview-day-btn py-2 rounded-xl text-xs font-semibold bg-sage text-cream transition-colors">Po</button>
+                <button type="button" data-day="ut" class="preview-day-btn py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink transition-colors">Út</button>
+                <button type="button" data-day="st" class="preview-day-btn py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink transition-colors">St</button>
+                <button type="button" data-day="ct" class="preview-day-btn py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink transition-colors">Čt</button>
+                <button type="button" data-day="pa" class="preview-day-btn py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink transition-colors">Pá</button>
+              </div>
+
+              <!-- Položky vybraného dne -->
+              <div id="preview-items" class="space-y-3">
+                <!-- Naplněno skriptem -->
+              </div>
+
+              <div class="pt-2 border-t border-line flex items-center justify-between text-xs text-muted">
+                <span>Tip: V dialogu přepnete mezi receptem a surovinou</span>
+                <span class="font-medium text-sageDark">2 porce / ks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hlavní funkce aplikace -->
+    <section id="funkce" class="py-14 sm:py-20 border-b border-line bg-creamDark/45">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs uppercase tracking-wider font-semibold text-terracottaDark">Proč CleverChefing</span>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-ink mt-1">
+            Vše, co potřebujete pro klidné vaření a přehled v zásobách
+          </h2>
+          <p class="text-muted mt-2.5 text-sm sm:text-base">
+            Ať už plánujete nedělní oběd podle receptu, nebo si jen zapíšete odpolední svačinu z lednice, aplikace drží vše pohromadě.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Karta 1 -->
+          <article class="rounded-3xl bg-white border border-line p-6 space-y-3 hover:border-sage/50 transition-colors">
+            <div class="w-11 h-11 rounded-2xl bg-terracottaLight text-terracottaDark flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-ink">Flexibilní plánování: recepty i suroviny</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Do každého jídla dne můžete vložit recept s nastaveným počtem porcí nebo přímo samostatnou surovinu se zadaným množstvím — ideální pro jogurt, ovoce, pečivo či zbytky.
+            </p>
+          </article>
+
+          <!-- Karta 2 -->
+          <article class="rounded-3xl bg-white border border-line p-6 space-y-3 hover:border-sage/50 transition-colors">
+            <div class="w-11 h-11 rounded-2xl bg-sageLight text-sageDark flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-ink">Vyhledávání a filtrování ve špajzu i receptech</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Okamžitě najděte konkrétní surovinu ve Špajzu nebo při skládání receptu. V dialogu plánování jídla zkombinujete textové hledání s výběrem štítku.
+            </p>
+          </article>
+
+          <!-- Karta 3 -->
+          <article class="rounded-3xl bg-white border border-line p-6 space-y-3 hover:border-sage/50 transition-colors">
+            <div class="w-11 h-11 rounded-2xl bg-terracottaLight text-terracottaDark flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-ink">Rychlá práce se štítky</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Označujte recepty pomocí filtračních čipů a pokud vám chybí nový štítek přímo v editoru receptu, stačí dlouze podržet nadpis štítků a vytvořit ho na místě.
+            </p>
+          </article>
+
+          <!-- Karta 4 -->
+          <article class="rounded-3xl bg-white border border-line p-6 space-y-3 hover:border-sage/50 transition-colors">
+            <div class="w-11 h-11 rounded-2xl bg-sageLight text-sageDark flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-ink">Správa více týdnů najednou</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Vytvářejte nové týdny, přejmenovávejte je, duplikujte osvědčené jídelníčky do dalšího období nebo staré plány pohodlně mažte.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Praktické postupy (krok za krokem) -->
+    <section id="postupy" class="py-14 sm:py-20 border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs uppercase tracking-wider font-semibold text-sageDark">Praktické scénáře</span>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-ink mt-1">
+            Jak zvládnout nejběžnější úkony za pár vteřin
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Scénář 1 -->
+          <div class="rounded-3xl bg-white border border-line p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sageDark text-xs font-semibold">
+                01 · Jídelníček
+              </span>
+              <h3 class="font-display text-xl font-semibold text-ink">
+                Plánování receptu i samostatné suroviny
+              </h3>
+              <ol class="space-y-2.5 text-sm text-muted list-decimal list-inside leading-relaxed">
+                <li>V jídelníčku klepněte na přidání jídla u vybraného dne a chodu.</li>
+                <li>V horním přepínači zvolte <strong>Recept</strong> nebo <strong>Surovina</strong>.</li>
+                <li>U receptu vyberte štítek nebo napište část názvu a upravte porce.</li>
+                <li>U suroviny vyhledejte položku, zadejte množství (např. <code class="px-1.5 py-0.5 rounded bg-creamDark text-ink">150</code> nebo <code class="px-1.5 py-0.5 rounded bg-creamDark text-ink">0,5</code>) a uložte.</li>
+              </ol>
+            </div>
+            <div class="pt-3 border-t border-line text-xs text-terracottaDark font-medium">
+              Skvělé pro rychlé svačiny a dojídání zásob.
+            </div>
+          </div>
+
+          <!-- Scénář 2 -->
+          <div class="rounded-3xl bg-white border border-line p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-terracottaLight text-terracottaDark text-xs font-semibold">
+                02 · Štítky a editor
+              </span>
+              <h3 class="font-display text-xl font-semibold text-ink">
+                Nový štítek podržením nadpisu
+              </h3>
+              <ol class="space-y-2.5 text-sm text-muted list-decimal list-inside leading-relaxed">
+                <li>Otevřete editor nového nebo upravovaného receptu.</li>
+                <li>Najděte sekci štítků a <strong>dlouze podržte prst na nadpisu štítků</strong>.</li>
+                <li>V zobrazeném dialogu zadejte název nového štítku a potvrďte uložení.</li>
+                <li>Nový štítek se vytvoří a rovnou označí mezi vybranými štítky receptu.</li>
+              </ol>
+            </div>
+            <div class="pt-3 border-t border-line text-xs text-sageDark font-medium">
+              Čipy pod nadpisem slouží k rychlému zapnutí a vypnutí štítků.
+            </div>
+          </div>
+
+          <!-- Scénář 3 -->
+          <div class="rounded-3xl bg-white border border-line p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sageDark text-xs font-semibold">
+                03 · Kroky a množství
+              </span>
+              <h3 class="font-display text-xl font-semibold text-ink">
+                Úprava kroků, porcí a desetinných čísel
+              </h3>
+              <ol class="space-y-2.5 text-sm text-muted list-decimal list-inside leading-relaxed">
+                <li>Počet porcí upravíte tlačítky <strong>-</strong> a <strong>+</strong> přímo v editoru i při plánování.</li>
+                <li>Existující krok přípravy upravíte klepnutím na jeho text; nové kroky přidáte pod seznamem.</li>
+                <li>Při zadávání množství můžete používat <strong>čárku i tečku</strong> (např. <code class="px-1.5 py-0.5 rounded bg-creamDark text-ink">1,25</code> nebo <code class="px-1.5 py-0.5 rounded bg-creamDark text-ink">1.25</code>).</li>
+              </ol>
+            </div>
+            <div class="pt-3 border-t border-line text-xs text-terracottaDark font-medium">
+              Pole se zvýrazní červeně, pokud je množství prázdné nebo nulové.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interaktivní Nápověda & FAQ s okamžitým vyhledáváním a filtrem -->
+    <section id="napoveda" class="py-14 sm:py-20 bg-creamDark/45">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-wider font-semibold text-terracottaDark">Centrum nápovědy</span>
+            <h2 class="text-2xl sm:text-4xl font-semibold text-ink mt-1">
+              Časté dotazy a řešení problémů
+            </h2>
+            <p class="text-muted mt-2 text-sm sm:text-base">
+              Vyhledejte odpověď podle klíčového slova nebo vyberte okruh témat.
+            </p>
+          </div>
+        </div>
+
+        <!-- Vyhledávací pole a filtry kategorií -->
+        <div class="rounded-3xl bg-white border border-line p-4 sm:p-5 mb-6 space-y-4 shadow-2xs">
+          <div class="relative">
+            <svg class="w-5 h-5 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="faq-search"
+              type="search"
+              placeholder="Hledat v nápovědě (např. štítek, filtr, chybí recept, týden, čárka)..."
+              class="w-full pl-11 pr-10 py-2.5 rounded-2xl bg-cream border border-line text-sm sm:text-base text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage"
+            />
+            <button
+              id="faq-clear"
+              type="button"
+              title="Vymazat hledání"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink p-1 rounded-lg"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div id="faq-categories" class="flex flex-wrap gap-2" role="group" aria-label="Kategorie nápovědy">
+            <button type="button" data-cat="all" class="faq-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-sage text-cream transition-colors">Vše</button>
+            <button type="button" data-cat="planning" class="faq-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream text-muted hover:text-ink border border-line transition-colors">Jídelníček &amp; suroviny</button>
+            <button type="button" data-cat="pantry" class="faq-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream text-muted hover:text-ink border border-line transition-colors">Špajz &amp; hledání</button>
+            <button type="button" data-cat="tags" class="faq-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream text-muted hover:text-ink border border-line transition-colors">Štítky &amp; recepty</button>
+            <button type="button" data-cat="weeks" class="faq-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream text-muted hover:text-ink border border-line transition-colors">Týdny &amp; řešení potíží</button>
+          </div>
+        </div>
+
+        <!-- Seznam položek FAQ -->
+        <div id="faq-list" class="space-y-3">
+          <!-- Naplněno skriptem -->
+        </div>
+
+        <div id="faq-empty" class="hidden rounded-3xl bg-white border border-line p-8 text-center space-y-2 mt-4">
+          <p class="font-display text-lg font-semibold text-ink">Nenašli jsme žádnou odpovídající otázku</p>
+          <p class="text-sm text-muted">Zkuste jiný výraz nebo přepněte filtr na „Vše“.</p>
+          <button id="faq-reset" type="button" class="mt-2 inline-flex items-center px-4 py-2 rounded-xl bg-sage text-cream text-sm font-medium hover:bg-sageDark transition-colors">
+            Zobrazit všechny otázky
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Patička -->
+  <footer class="border-t border-line bg-cream py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-semibold text-ink">CleverChefing</span>
+        <span>·</span>
+        <span>Nápověda a přehled funkcí</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#funkce" class="hover:text-ink transition-colors">Funkce</a>
+        <a href="#postupy" class="hover:text-ink transition-colors">Postupy</a>
+        <a href="#napoveda" class="hover:text-ink transition-colors">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Data pro interaktivní náhled dnů v jídelníčku
+      const previewSchedule = {
+        po: [
+          { badge: 'Recept · 2 porce', title: 'Krémové rizoto s hříbky', meta: 'Snídaně / Oběd · Štítek: Večeře' },
+          { badge: 'Surovina · 180 g', title: 'Řecký jogurt bílý', meta: 'Svačina · Bez receptu' }
+        ],
+        ut: [
+          { badge: 'Recept · 4 porce', title: 'Pečené kuře s bylinkovými bramborami', meta: 'Oběd · Štítek: Rodinné' },
+          { badge: 'Surovina · 2 ks', title: 'Banán', meta: 'Svačina · Bez receptu' }
+        ],
+        st: [
+          { badge: 'Surovina · 120 g', title: 'Tvaroh jemný', meta: 'Snídaně · Bez receptu' },
+          { badge: 'Recept · 2 porce', title: 'Zeleninové kari s cizrnou', meta: 'Večeře · Štítek: Vegetariánské' }
+        ],
+        ct: [
+          { badge: 'Recept · 3 porce', title: 'Těstovinový salát s tuňákem', meta: 'Oběd · Štítek: Rychlé' },
+          { badge: 'Surovina · 250 ml', title: 'Kefírové mléko', meta: 'Druhá večeře · Bez receptu' }
+        ],
+        pa: [
+          { badge: 'Recept · 2 porce', title: 'Domácí bramboráky', meta: 'Večeře · Štítek: Tradiční' },
+          { badge: 'Surovina · 1 ks', title: 'Jablko', meta: 'Svačina · Bez receptu' }
+        ]
+      };
+
+      const previewItemsEl = document.getElementById('preview-items');
+      const dayButtons = document.querySelectorAll('.preview-day-btn');
+
+      function renderPreviewDay(dayKey) {
+        const items = previewSchedule[dayKey] || previewSchedule.po;
+        previewItemsEl.innerHTML = items.map(function (item) {
+          return (
+            '<div class="rounded-2xl bg-cream border border-line p-3.5 space-y-1">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sageLight text-sageDark">' + item.badge + '</span>' +
+              '</div>' +
+              '<div class="font-display font-semibold text-base text-ink pt-1">' + item.title + '</div>' +
+              '<div class="text-xs text-muted">' + item.meta + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        dayButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-day') === dayKey;
+          btn.className = 'preview-day-btn py-2 rounded-xl text-xs font-semibold transition-colors ' +
+            (isActive ? 'bg-sage text-cream' : 'text-muted hover:text-ink');
+        });
+      }
+
+      dayButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderPreviewDay(btn.getAttribute('data-day'));
+        });
+      });
+
+      renderPreviewDay('po');
+
+      // Lokalizační překlady pro hlavičku a hero sekci (CS / EN / ES)
+      const i18n = {
+        cs: {
+          badge: 'Android aplikace pro domácí vaření bez chaosu',
+          title: 'Jídelníček, který se přizpůsobí každému dni — i samotné surovině.',
+          subtitle: 'CleverChefing spojuje plánování celých receptů s přepočtem porcí, rychlé přidání samostatných surovin bez nutnosti tvořit recept, přehledný špajz s vyhledáváním, organizaci štítky i správu více týdnů dopředu.',
+          ctaPrimary: 'Prozkoumat nápovědu',
+          ctaSecondary: 'Rychlé postupy',
+          searchPlaceholder: 'Hledat v nápovědě (např. štítek, filtr, chybí recept, týden, čárka)...'
+        },
+        en: {
+          badge: 'Android app for stress-free home meal planning',
+          title: 'A meal plan that fits every day — even single ingredients.',
+          subtitle: 'CleverChefing combines full recipe planning with portion scaling, quick standalone ingredient planning without creating a recipe, searchable pantry management, tag organization, and multi-week planning.',
+          ctaPrimary: 'Explore Help & FAQ',
+          ctaSecondary: 'Quick Workflows',
+          searchPlaceholder: 'Search help (e.g. tag, filter, missing recipe, week, comma)...'
+        },
+        es: {
+          badge: 'App Android para planificar comidas en casa sin complicaciones',
+          title: 'Un menú que se adapta a cada día — incluso con un solo ingrediente.',
+          subtitle: 'CleverChefing reúne la planificación de recetas con ajuste de raciones, añadir ingredientes sueltos sin crear una receta, despensa con búsqueda, etiquetas y gestión de varias semanas.',
+          ctaPrimary: 'Explorar Ayuda y FAQ',
+          ctaSecondary: 'Guías rápidas',
+          searchPlaceholder: 'Buscar en la ayuda (ej. etiqueta, filtro, falta receta, semana, coma)...'
+        }
+      };
+
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const heroBadge = document.getElementById('hero-badge');
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroCtaPrimary = document.getElementById('hero-cta-primary').querySelector('span');
+      const heroCtaSecondary = document.getElementById('hero-cta-secondary');
+      const faqSearchInput = document.getElementById('faq-search');
+
+      function applyLanguage(lang) {
+        const dict = i18n[lang] || i18n.cs;
+        document.documentElement.lang = lang;
+        heroBadge.textContent = dict.badge;
+        heroTitle.textContent = dict.title;
+        heroSubtitle.textContent = dict.subtitle;
+        heroCtaPrimary.textContent = dict.ctaPrimary;
+        heroCtaSecondary.textContent = dict.ctaSecondary;
+        faqSearchInput.placeholder = dict.searchPlaceholder;
+
+        langButtons.forEach(function (btn) {
+          const active = btn.getAttribute('data-lang') === lang;
+          btn.className = 'lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ' +
+            (active ? 'bg-sage text-cream shadow-xs' : 'text-muted hover:text-ink');
+        });
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Data pro Nápovědu & FAQ
+      const faqItems = [
+        {
+          id: 'plan-recipe-vs-ingredient',
+          category: 'planning',
+          categoryLabel: 'Jídelníček & suroviny',
+          question: 'Jak v jídelníčku naplánovat recept a jak samostatnou surovinu?',
+          answer: 'V dialogu přidání jídla najdete v horní části dva přepínače (čipy): pro recept a pro surovinu. V režimu receptu si vyberete recept, nastavíte počet porcí a potvrdíte. V režimu suroviny vyhledáte položku ze zásob, zadáte množství (větší než 0) a uložíte ji přímo do jídelníčku bez nutnosti vytvářet samostatný recept.'
+        },
+        {
+          id: 'filter-recipes-by-tag',
+          category: 'planning',
+          categoryLabel: 'Jídelníček & suroviny',
+          question: 'Jak filtrovat recepty podle štítků v okně přidání do jídelníčku?',
+          answer: 'V režimu výběru receptu se nad vyhledávacím polem zobrazí vodorovný pás štítků. Klepnutím na konkrétní štítek zobrazíte jen recepty s tímto štítkem; dalším klepnutím na stejný štítek nebo na volbu „Vše“ filtr zrušíte. Štítek lze kombinovat i s psaním do vyhledávacího pole.'
+        },
+        {
+          id: 'missing-recipe-or-ingredient',
+          category: 'weeks',
+          categoryLabel: 'Týdny & řešení potíží',
+          question: 'Proč v seznamu nevidím hledaný recept nebo surovinu?',
+          answer: 'Nejčastější příčinou je aktivní filtr. Zkontrolujte, zda nemáte vybraný konkrétní štítek nebo zadaný text ve vyhledávacím poli. Pokud se recept po změně filtru zúžil, aplikace automaticky přepne výběr na první odpovídající položku. Vymazáním filtru nebo textu se opět zobrazí celý seznam.'
+        },
+        {
+          id: 'search-pantry-and-editor',
+          category: 'pantry',
+          categoryLabel: 'Špajz & hledání',
+          question: 'Kde všude mohu vyhledávat a filtrovat suroviny?',
+          answer: 'Vyhledávání surovin funguje přímo na obrazovce Špajzu, v editoru receptu při přidávání ingrediencí do receptu i v dialogu plánování jídla v režimu samostatné suroviny. Stačí napsat část názvu suroviny a seznam se okamžitě přizpůsobí.'
+        },
+        {
+          id: 'create-tag-long-press',
+          category: 'tags',
+          categoryLabel: 'Štítky & recepty',
+          question: 'Jak vytvořím nový štítek přímo v editoru receptu?',
+          answer: 'V editoru receptu dlouze podržte prst na nadpisu sekce štítků (na krátké klepnutí nereaguje, aby nedocházelo k nechtěnému otevření). Otevře se dialog pro zadání názvu nového štítku. Po uložení se štítek přidá do dostupných štítků a rovnou se zaškrtne u upravovaného receptu.'
+        },
+        {
+          id: 'select-deselect-tags',
+          category: 'tags',
+          categoryLabel: 'Štítky & recepty',
+          question: 'Jak přidám nebo odeberu štítky u receptu?',
+          answer: 'Pod nadpisem štítků v editoru receptu se nacházejí čipy jednotlivých štítků. Klepnutím čip označíte (vybraný stav je vizuálně odlišen) a dalším klepnutím ho opět zrušíte. Změny se uloží spolu s receptem po klepnutí na tlačítko uložení.'
+        },
+        {
+          id: 'edit-steps-and-portions',
+          category: 'tags',
+          categoryLabel: 'Štítky & recepty',
+          question: 'Jak upravím kroky přípravy nebo počet porcí?',
+          answer: 'Počet porcí změníte tlačítky mínus a plus v editoru receptu i v dialogu plánování jídla. Pro úpravu již zapsaného kroku přípravy klepněte přímo na jeho text — otevře se dialog pro úpravu kroku. Nový krok napíšete do pole pod seznamem a přidáte tlačítkem přidání.'
+        },
+        {
+          id: 'decimal-comma-dot',
+          category: 'pantry',
+          categoryLabel: 'Špajz & hledání',
+          question: 'Mohu při zadávání množství použít čárku i tečku?',
+          answer: 'Ano. Při zadávání množství u surovin v editoru receptu i při plánování samostatné suroviny aplikace akceptuje jak desetinnou čárku (např. 1,5), tak tečku (např. 1.5). Pole hlídá, aby šlo o platné kladné číslo.'
+        },
+        {
+          id: 'week-management',
+          category: 'weeks',
+          categoryLabel: 'Týdny & řešení potíží',
+          question: 'Jak spravovat týdny v jídelníčku (vytvoření, přejmenování, duplikace, smazání)?',
+          answer: 'Na obrazovce Jídelníčku můžete přepínat mezi existujícími týdny a spravovat je podle svých potřeb: vytvořit nový týden, přejmenovat aktuální týden, zduplikovat celý týden včetně naplánovaných jídel do nového týdne nebo nepotřebný týden smazat.'
+        }
+      ];
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+      const openIds = new Set(['plan-recipe-vs-ingredient', 'create-tag-long-press']);
+
+      const faqListEl = document.getElementById('faq-list');
+      const faqEmptyEl = document.getElementById('faq-empty');
+      const faqClearBtn = document.getElementById('faq-clear');
+      const faqResetBtn = document.getElementById('faq-reset');
+      const catButtons = document.querySelectorAll('.faq-cat-btn');
+
+      function normalizeText(str) {
+        return str
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function renderFaq() {
+        const normalizedQuery = normalizeText(searchQuery.trim());
+        faqClearBtn.classList.toggle('hidden', searchQuery.length === 0);
+
+        const filtered = faqItems.filter(function (item) {
+          const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+          if (!matchesCategory) return false;
+          if (!normalizedQuery) return true;
+          const haystack = normalizeText(item.question + ' ' + item.answer + ' ' + item.categoryLabel);
+          return haystack.includes(normalizedQuery);
+        });
+
+        faqEmptyEl.classList.toggle('hidden', filtered.length > 0);
+
+        faqListEl.innerHTML = filtered.map(function (item) {
+          const isOpen = openIds.has(item.id) || normalizedQuery.length > 0;
+          return (
+            '<div class="rounded-2xl bg-white border border-line overflow-hidden transition-colors">' +
+              '<button type="button" data-faq-id="' + item.id + '" aria-expanded="' + isOpen + '" class="faq-toggle w-full px-5 py-4 text-left flex items-start justify-between gap-4 hover:bg-cream/60 transition-colors">' +
+                '<div class="space-y-1">' +
+                  '<span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamDark text-muted">' + item.categoryLabel + '</span>' +
+                  '<div class="font-display font-semibold text-base sm:text-lg text-ink leading-snug">' + item.question + '</div>' +
+                '</div>' +
+                '<span class="mt-1 w-7 h-7 rounded-xl bg-cream border border-line flex items-center justify-center text-ink font-semibold shrink-0 transition-transform ' + (isOpen ? 'rotate-45 bg-sageLight text-sageDark border-sage/20' : '') + '">+</span>' +
+              '</button>' +
+              (isOpen
+                ? '<div class="px-5 pb-5 pt-1 text-sm sm:text-base text-muted leading-relaxed border-t border-line/60">' + item.answer + '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join('');
+
+        faqListEl.querySelectorAll('.faq-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-faq-id');
+            if (openIds.has(id)) {
+              openIds.delete(id);
+            } else {
+              openIds.add(id);
+            }
+            renderFaq();
+          });
+        });
+      }
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-cat');
+          catButtons.forEach(function (b) {
+            const isSelected = b.getAttribute('data-cat') === activeCategory;
+            b.className = 'faq-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors ' +
+              (isSelected
+                ? 'bg-sage text-cream'
+                : 'bg-cream text-muted hover:text-ink border border-line');
+          });
+          renderFaq();
+        });
+      });
+
+      faqSearchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderFaq();
+      });
+
+      faqClearBtn.addEventListener('click', function () {
+        searchQuery = '';
+        faqSearchInput.value = '';
+        renderFaq();
+      });
+
+      faqResetBtn.addEventListener('click', function () {
+        searchQuery = '';
+        faqSearchInput.value = '';
+        activeCategory = 'all';
+        catButtons.forEach(function (b) {
+          const isAll = b.getAttribute('data-cat') === 'all';
+          b.className = 'faq-cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors ' +
+            (isAll ? 'bg-sage text-cream' : 'bg-cream text-muted hover:text-ink border border-line');
+        });
+        renderFaq();
+      });
+
+      renderFaq();
+    })();
+  </script>
+</body>
+</html>
