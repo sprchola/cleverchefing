@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleverChefing – Zásady ochrany osobních údajů a podmínky používání</title>
+  <meta name="description" content="Zásady ochrany osobních údajů (Privacy Policy) a podmínky používání pro Android aplikaci CleverChefing." />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-soft: #f3efe8;
+      --text: #1f2421;
+      --text-muted: #5c635e;
+      --primary: #2d6a4f;
+      --primary-dark: #1b4332;
+      --primary-light: #e8f3ee;
+      --accent: #d97706;
+      --border: #e5dfd5;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .updated {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .tldr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .tldr-card {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .tldr-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .tldr-card span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    section.doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      margin: 20px 0 8px;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    ul {
+      margin: 8px 0 16px 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .contact-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border);
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .hero-box, section.doc-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">CC</span>
+        <span>CleverChefing</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#privacy">Ochrana soukromí</a>
+        <a href="#terms">Podmínky používání</a>
+        <a href="./index.html">← Zpět na web a nápovědu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-box">
+      <span class="pill">Právní informace &amp; Google Play</span>
+      <h1>Zásady ochrany osobních údajů a podmínky používání</h1>
+      <p class="updated">Poslední aktualizace: 10. prosince 2026</p>
+      <p>
+        Aplikace <strong>CleverChefing</strong> je navržena tak, aby chránila vaše soukromí. Vaše recepty, suroviny, štítky i týdenní jídelníčky zůstávají přímo ve vašem telefonu.
+      </p>
+
+      <div class="tldr-grid">
+        <div class="tldr-card">
+          <strong>100% lokální data</strong>
+          <span>Recepty a jídelníčky se ukládají pouze do interní databáze v zařízení.</span>
+        </div>
+        <div class="tldr-card">
+          <strong>Žádný účet ani sledování</strong>
+          <span>Nevyžadujeme registraci, nepoužíváme reklamy ani analytické sledovací SDK.</span>
+        </div>
+        <div class="tldr-card">
+          <strong>Plná kontrola nad daty</strong>
+          <span>Svá data můžete kdykoli upravit nebo smazat v nastavení telefonu či odinstalací.</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="privacy" class="doc-card">
+      <h2>1. Zásady ochrany osobních údajů (Privacy Policy)</h2>
+
+      <h3>1.1 Správce a kontakt</h3>
+      <p>
+        Provozovatelem a vývojářem mobilní aplikace <strong>CleverChefing</strong> pro systém Android je samostatný vývojář (dále jen „Vývojář“). V případě jakýchkoli dotazů ohledně ochrany soukromí nás můžete kontaktovat na e-mailu uvedeném níže.
+      </p>
+      <div class="contact-box">
+        <strong>Kontaktní e-mail:</strong> <a href="mailto:sprchola@gmail.com">sprchola@gmail.com</a>
+      </div>
+
+      <h3>1.2 Jaká data aplikace zpracovává</h3>
+      <p>
+        Aplikace CleverChefing nevyžaduje vytvoření uživatelského účtu a neodesílá obsah vaší kuchyně na žádný externí server Vývojáře. Všechna data, která do aplikace zadáte, jsou uložena <strong>výhradně lokálně ve vašem zařízení</strong> (prostřednictvím lokální databáze Android Room):
+      </p>
+      <ul>
+        <li>seznam vašich surovin (Špajz), jednotek a cen,</li>
+        <li>vaše recepty, postupy přípravy, počty porcí a vlastní štítky,</li>
+        <li>naplánované týdenní jídelníčky a samostatné suroviny v plánu.</li>
+      </ul>
+
+      <h3>1.3 Služby třetích stran a nákupy v aplikaci</h3>
+      <p>
+        Aplikace neobsahuje reklamní systémy ani nástroje pro behaviorální sledování uživatelů. Pro distribuci aplikace a případné odemčení rozšířených funkcí využívá výhradně oficiální infrastrukturu společnosti Google:
+      </p>
+      <ul>
+        <li>
+          <strong>Google Play Billing (Nákupy v aplikaci):</strong> Pokud se rozhodnete zakoupit rozšířenou verzi nebo doplňkové funkce, platební transakci zpracovává přímo společnost Google LLC prostřednictvím služby Google Play. Vývojář nemá přístup k číslu vaší platební karty ani k vašim fakturačním údajům – obdrží pouze technické potvrzení o oprávnění k zakoupené funkci.
+        </li>
+        <li>
+          <strong>Google Play Services / Systémové zálohování Android:</strong> Pokud máte v telefonu zapnuté standardní zálohování aplikací na Google Disk v nastavení systému Android, může operační systém zálohovat data aplikace podle zásad společnosti Google.
+        </li>
+      </ul>
+
+      <h3>1.4 Sdílení údajů</h3>
+      <p>
+        Vývojář neprodává, nepronajímá ani nepředává žádné osobní údaje třetím stranám.
+      </p>
+
+      <h3>1.5 Uchovávání a smazání dat</h3>
+      <p>
+        Data uložená v aplikaci zůstávají ve vašem zařízení po dobu, po kterou aplikaci používáte. Svá data můžete kdykoli kompletně odstranit:
+      </p>
+      <ul>
+        <li>smazáním jednotlivých položek přímo v aplikaci CleverChefing,</li>
+        <li>volbou <em>Vymazat data (Úložiště)</em> v nastavení systému Android pro aplikaci CleverChefing,</li>
+        <li>odinstalováním aplikace ze zařízení.</li>
+      </ul>
+
+      <h3>1.6 Ochrana soukromí dětí</h3>
+      <p>
+        Aplikace CleverChefing není určena dětem mladším 13 let a vědomě neshromažďuje žádné osobní údaje dětí.
+      </p>
+    </section>
+
+    <section id="terms" class="doc-card">
+      <h2>2. Podmínky používání (Terms of Use)</h2>
+
+      <h3>2.1 Účel aplikace</h3>
+      <p>
+        CleverChefing je nástroj pro správu vlastních receptů, evidenci surovin a plánování jídelníčků pro osobní a domácí potřebu.
+      </p>
+
+      <h3>2.2 Práva a licence</h3>
+      <p>
+        Instalací aplikace získáváte nevýhradní, nepřevoditelnou licenci k jejímu používání na kompatibilním zařízení se systémem Android v souladu s podmínkami služby Google Play. Veškerý obsah, který si v aplikaci vytvoříte (vlastní recepty, poznámky, štítky), zůstává vaším vlastnictvím.
+      </p>
+
+      <h3>2.3 Orientační charakter výpočtů a odpovědnost</h3>
+      <p>
+        Automatické přepočty množství surovin podle počtu porcí, orientační ceny i plánování jídelníčku slouží pouze jako pomocný nástroj. Vývojář neodpovídá za případné chyby v zadání surovin, alergeny v receptech ani za ztrátu dat způsobenou poškozením zařízení nebo nevytvořením zálohy uživatelem.
+      </p>
+
+      <h3>2.4 Placené funkce a reklamace</h3>
+      <p>
+        Případné placené funkce jsou účtovány prostřednictvím služby Google Play a řídí se aktuálními platebními podmínkami a pravidly pro vrácení peněz společnosti Google.
+      </p>
+
+      <h3>2.5 Změny dokumentu</h3>
+      <p>
+        Tyto zásady a podmínky mohou být příležitostně aktualizovány při přidání nových funkcí aplikace. Aktuální verze je vždy dostupná na této webové stránce.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 CleverChefing · <a href="./index.html">Hlavní stránka a nápověda</a></p>
+  </footer>
+</body>
+</html>
