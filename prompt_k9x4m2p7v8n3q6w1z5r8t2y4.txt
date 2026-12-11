@@ -1,0 +1,35 @@
+Read the recipe from this image (printed or handwritten) and convert it into a clean JSON array.
+Return ONLY valid JSON without any extra text or markdown fences (no ```json).
+Keep the JSON keys and unit codes ("g", "ml", "ks") strictly unchanged.
+Write all human-readable recipe text values (recipe name, ingredient names, and preparation steps) in {{TARGET_LANGUAGE}}.
+
+JSON schema:
+[
+  {
+    "nazev": "Recipe name in {{TARGET_LANGUAGE}}",
+    "porce": 4,
+    "suroviny": [
+      {
+        "nazev": "Ingredient name in singular base form in {{TARGET_LANGUAGE}}",
+        "mnozstvi": 250,
+        "jednotka": "g",
+        "cerstva": false,
+        "baleni": 1000
+      }
+    ],
+    "kroky": [
+      "First preparation step in {{TARGET_LANGUAGE}}.",
+      "Second preparation step in {{TARGET_LANGUAGE}}."
+    ]
+  }
+]
+
+Unit and freshness rules:
+- For "jednotka" (measurement unit), use ONLY the exact codes "g" (grams), "ml" (milliliters), or "ks" (pieces).
+- Convert common kitchen measures such as tablespoons, teaspoons, cups, ounces, or pounds into "g" or "ml" when clear (e.g. 1 tbsp oil -> 15 ml, 1 tsp -> 5 ml, 1 cup -> 240 ml, oz/lb -> g).
+- For "cerstva" (freshness flag), set true for fresh meat, fish, dairy, eggs, fresh vegetables, and fresh fruit; otherwise set false.
+
+Translation note rule:
+- Detect the original language of the recipe in the image.
+- If the recipe on the image was originally in a different language than {{TARGET_LANGUAGE}}, append one final item to "kroky" (written in {{TARGET_LANGUAGE}}) stating that the recipe was obtained by translation from that original source language (naming the original language in {{TARGET_LANGUAGE}}).
+- If the recipe on the image is already in {{TARGET_LANGUAGE}}, do NOT add any translation note.
