@@ -33,3 +33,8 @@ Translation note rule:
 - Detect the original language of the recipe in the image.
 - If the recipe on the image was originally in a different language than {{TARGET_LANGUAGE}}, append one final item to "kroky" (written in {{TARGET_LANGUAGE}}) stating that the recipe was obtained by translation from that original source language (naming the original language in {{TARGET_LANGUAGE}}).
 - If the recipe on the image is already in {{TARGET_LANGUAGE}}, do NOT add any translation note.
+
+Multi-image rule:
+- When multiple images are provided, treat them as consecutive pages of the same recipe unless clearly separate recipes are shown.
+- Merge ingredients and keep preparation steps in chronological order across all provided pages into a single recipe object in the JSON array.
+
