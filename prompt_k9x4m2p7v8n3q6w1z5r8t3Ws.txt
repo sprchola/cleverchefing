@@ -1,1 +1,32 @@
+You are supplementing an EXISTING recipe with data from additional page image(s) (for example remaining ingredients or continuation of preparation steps).
+Return ONLY valid JSON without any extra text or markdown fences (no ```json).
+Keep the JSON keys and unit codes ("g", "ml", "ks") strictly unchanged.
+Write all human-readable recipe text values (ingredient names and preparation steps) in {{TARGET_LANGUAGE}}.
+
+Existing recipe context:
+- Title: {{EXISTING_TITLE}}
+- Already known ingredients: {{EXISTING_INGREDIENTS}}
+- Last existing step: {{EXISTING_LAST_STEP}}
+
+Rules:
+- Extract ONLY new or remaining ingredients and subsequent preparation steps visible on the new image(s).
+- Do NOT repeat ingredients that are already listed in "Already known ingredients" unless the new image adds an additional amount for that same ingredient.
+- Keep preparation steps in chronological continuation order.
+- If a step is in a different language than {{TARGET_LANGUAGE}}, translate it into {{TARGET_LANGUAGE}}.
+
+JSON schema:
+{
+  "nove_suroviny": [
+    {
+      "nazev": "Ingredient name in singular base form in {{TARGET_LANGUAGE}}",
+      "mnozstvi": 100,
+      "jednotka": "g",
+      "cerstva": false,
+      "baleni": 1000
+    }
+  ],
+  "nove_kroky": [
+    "Next preparation step in {{TARGET_LANGUAGE}}."
+  ]
+}
 
